@@ -1,0 +1,40 @@
+/* Jetons de design ChamsBox : chaux des murs tunisiens, vert des pins d'Aïn Draham, ambre du soleil. */
+:root {
+  --chaux: #F4F2EB;        /* fond principal */
+  --lin: #FBFAF6;          /* surfaces : tableaux, panneaux */
+  --encre: #15221C;        /* texte principal (14,7:1) */
+  --olive: #56625B;        /* texte secondaire, légendes, sources (5,7:1) */
+  --pin: #0E5A45;          /* la marque ChamsBox, éléments actifs (7,3:1) */
+  --menthe: #DCEBE3;       /* mise en avant : ligne ChamsBox, état actif */
+  --ambre: #F0A10A;        /* ÉNERGIE UNIQUEMENT : soleil, particules, barres. Jamais du texte sur fond clair */
+  --ambre-fonce: #9A5B00;  /* chiffres d'énergie écrits, sur chaux ou lin seulement (4,8:1) */
+  --filet: #D9D4C7;        /* filets et bordures */
+  --gris-chaud: #8F887A;   /* barres secondaires (annexe A) : contraste 3:1 sur --chaux */
+  --rouge: #A8321F;        /* fenêtre présentateur : retard */
+
+  --font-titre: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-texte: 'Instrument Sans Variable', 'Segoe UI', system-ui, sans-serif;
+
+  --fs-geant: 184px;  --lh-geant: 0.92;  --ls-geant: -0.035em;
+  --fs-titre: 88px;   --lh-titre: 1.0;   --ls-titre: -0.02em;
+  --fs-sous: 44px;    --lh-sous: 1.15;
+  --fs-texte: 30px;   --lh-texte: 1.4;
+  --fs-petit: 22px;   --lh-petit: 1.35;
+
+  --stage-w: 1920px;
+  --stage-h: 1080px;
+  --marge: 128px;
+  --gouttiere: 32px;
+  --pied-h: 64px;
+
+  --r-photo: 20px;
+  --r-panneau: 12px;
+  --r-pill: 999px;
+
+  --t-slide: 400ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-slide: 0ms; }
+}

@@ -1,0 +1,229 @@
+/* Base : page, scène 16:9, typographie, étapes, pied de diapo, calques. */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--chaux);
+  color: var(--encre);
+  font-family: var(--font-texte);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+
+body.mode-deck { overflow: hidden; }
+body.mode-deck #app { position: fixed; inset: 0; overflow: hidden; background: var(--chaux); }
+
+p, h1, h2, h3, ul, ol, figure, blockquote { margin: 0; }
+button { font: inherit; color: inherit; }
+img { display: block; }
+
+/* ── Calques 3D (placés par stage.ts exactement sur la scène) ── */
+#gl, #gl-fallback { position: absolute; z-index: 0; pointer-events: none; }
+#gl { display: block; }
+
+/* ── Scène ── */
+#stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  transform-origin: 0 0;
+  z-index: 1;
+  overflow: hidden;
+}
+.slides { position: absolute; inset: 0; }
+
+.slide {
+  position: absolute;
+  inset: 0;
+  padding: 120px var(--marge) 104px;
+  background: transparent;
+}
+.slide-live {
+  transition: opacity var(--t-slide) var(--ease), transform var(--t-slide) var(--ease);
+}
+.slide-live.enter-right { opacity: 0; transform: translateX(16px); transition: none; }
+.slide-live.enter-left { opacity: 0; transform: translateX(-16px); transition: none; }
+.slide-live.exit-left { opacity: 0; transform: translateX(-16px); pointer-events: none; }
+.slide-live.exit-right { opacity: 0; transform: translateX(16px); pointer-events: none; }
+.slide-live.is-leaving { pointer-events: none; }
+
+/* Miniatures (vue d'ensemble, présentateur, PDF) */
+.slide-frame { position: relative; overflow: hidden; background: var(--chaux); }
+.slide-frame .slide { position: absolute; inset: 0; }
+
+/* ── Typographie ── */
+.t-geant {
+  font-family: var(--font-titre);
+  font-weight: 800;
+  font-size: var(--fs-geant);
+  line-height: var(--lh-geant);
+  letter-spacing: var(--ls-geant);
+}
+.t-titre {
+  font-family: var(--font-titre);
+  font-weight: 700;
+  font-size: var(--fs-titre);
+  line-height: var(--lh-titre);
+  letter-spacing: var(--ls-titre);
+  max-width: 1560px;
+  text-wrap: balance;
+}
+.t-sous {
+  font-family: var(--font-titre);
+  font-weight: 600;
+  font-size: var(--fs-sous);
+  line-height: var(--lh-sous);
+  letter-spacing: -0.01em;
+}
+.t-texte { font-size: var(--fs-texte); line-height: var(--lh-texte); }
+.source, .t-petit {
+  font-size: var(--fs-petit);
+  line-height: var(--lh-petit);
+  font-weight: 500;
+  color: var(--olive);
+}
+.tnum { font-variant-numeric: tabular-nums; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.ico { width: 1em; height: 1em; display: inline-block; flex: none; }
+
+/* ── Étapes au clic : simple changement d'opacité, sans montée ── */
+[data-step], [data-step-only] { opacity: 0; transition: opacity 220ms ease; }
+[data-step].is-on, [data-step-only].is-on { opacity: 1; }
+.no-anim [data-step], .no-anim [data-step-only], .reduced [data-step] { transition: none; }
+
+/* ── Photos ── */
+.photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-photo);
+  background: var(--lin);
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.photo-missing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--filet);
+}
+.photo-missing-name { font-size: 22px; font-weight: 600; color: var(--olive); }
+
+/* ── Pied de diapo : partie à gauche, numéro à droite, barre de progression en 4 segments ── */
+.foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 68px;
+  padding: 0 var(--marge) 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--fs-petit);
+  font-weight: 500;
+  color: var(--olive);
+  pointer-events: none;
+  z-index: 2;
+}
+.foot-num { font-variant-numeric: tabular-nums; }
+.foot-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; display: flex; gap: 6px; }
+.foot-seg { flex: 1; background: var(--filet); overflow: hidden; }
+.foot-seg i {
+  display: block;
+  height: 100%;
+  background: var(--pin);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  transition: transform 400ms var(--ease);
+}
+.reduced .foot-seg i { transition: none; }
+
+/* ── Calques : vue d'ensemble, aide ── */
+.overlay { position: absolute; inset: 0; z-index: 5; display: none; background: var(--chaux); }
+.overlay.is-open { display: block; }
+
+.overview { padding: 56px var(--marge); }
+.ov-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 28px; }
+.ov-title { font-family: var(--font-titre); font-weight: 700; font-size: 44px; }
+.ov-hint { font-size: 22px; color: var(--olive); }
+.ov-grid { display: grid; grid-template-columns: repeat(6, 248px); gap: 22px 35px; }
+.ov-item {
+  border: 0;
+  padding: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ov-thumb { position: relative; overflow: hidden; border-radius: 8px; outline: 1px solid var(--filet); background: var(--chaux); }
+.ov-item:hover .ov-thumb { outline: 2px solid var(--olive); }
+.ov-item.is-current .ov-thumb { outline: 3px solid var(--pin); }
+.ov-item:focus-visible { outline: none; }
+.ov-item:focus-visible .ov-thumb { outline: 3px solid var(--encre); outline-offset: 2px; }
+.ov-label { font-size: 20px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 248px; }
+.ov-label b { color: var(--pin); font-weight: 700; }
+
+.help { display: none; align-items: center; justify-content: center; }
+.help.is-open { display: flex; }
+.help-card {
+  width: 1180px;
+  padding: 48px 56px;
+  background: var(--lin);
+  border: 1px solid var(--filet);
+  border-radius: var(--r-panneau);
+}
+.help-title { font-family: var(--font-titre); font-weight: 700; font-size: 44px; margin-bottom: 20px; }
+.help-table { width: 100%; border-collapse: collapse; font-size: 24px; }
+.help-table th { text-align: left; padding: 9px 24px 9px 0; white-space: nowrap; font-weight: 500; vertical-align: top; }
+.help-table td { padding: 9px 0; color: var(--encre); border-bottom: 1px solid var(--filet); }
+.help-table th { border-bottom: 1px solid var(--filet); }
+kbd {
+  display: inline-block;
+  min-width: 36px;
+  margin-right: 8px;
+  padding: 2px 10px;
+  border: 1px solid var(--filet);
+  border-bottom-width: 3px;
+  border-radius: 8px;
+  background: var(--chaux);
+  font-family: var(--font-texte);
+  font-size: 21px;
+  font-weight: 600;
+  text-align: center;
+}
+.help-foot { margin-top: 20px; font-size: 22px; color: var(--olive); }
+
+/* ── Écran noir (touche N) ── */
+#black {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+#black.is-on { opacity: 1; pointer-events: auto; cursor: none; }
+.reduced #black { transition: none; }
+
+/* Rendus de secours de la 3D dans les miniatures */
+.static-3d { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+.static-3d-empty { display: flex; align-items: center; justify-content: flex-end; padding-right: 330px; }
+.static-3d-empty span {
+  font-family: var(--font-titre);
+  font-weight: 700;
+  font-size: 40px;
+  color: var(--olive);
+  padding: 120px 110px;
+  border: 3px dashed var(--filet);
+  border-radius: 24px;
+}

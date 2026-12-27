@@ -1,0 +1,7 @@
+node_modules/
+
+# Sortie de build : la version finale est ChamsBox-pitch.html à la racine
+site/dist/
+
+# Captures de contrôle, régénérées par `npm run qa`
+site/qa/
